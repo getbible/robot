@@ -439,7 +439,7 @@ documents as well as Scripture bodies and credentials.
 
 A release is production-ready only when permanent CI and CodeQL pass on the exact PR head and prove:
 
-- Python 3.10, 3.11, 3.12, 3.13, and 3.14;
+- Python 3.11, 3.12, 3.13, and 3.14;
 - production container build and smoke test;
 - lint, strict typing, branch coverage, dependency audit, secret scan, and systemd verification;
 - public Main API, Query API, Search API, and Bookmarks API routing with no Robot content proxy;

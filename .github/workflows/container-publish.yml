@@ -171,3 +171,21 @@ jobs:
           subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           subject-digest: ${{ steps.publish.outputs.digest }}
           push-to-registry: true
+
+      - name: Verify and smoke-test the published release
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          PUBLISHED_DIGEST: ${{ steps.publish.outputs.digest }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          repository="${REGISTRY}/${IMAGE_NAME}"
+          image="${repository}:${RELEASE_TAG#v}"
+          docker pull "$image"
+          docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$image" |
+            grep -Fx -- "${repository}@${PUBLISHED_DIGEST}"
+          gh attestation verify "oci://${repository}@${PUBLISHED_DIGEST}" --repo "$GITHUB_REPOSITORY"
+          docker run --rm --pull=never "$image" --help
+          printf 'Verified `%s` at `%s`.\n' "$image" "$PUBLISHED_DIGEST" >> "$GITHUB_STEP_SUMMARY"

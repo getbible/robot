@@ -77,18 +77,13 @@ python3.14 -m venv .lock-venv
 
 The repository also provides `scripts/refresh-locks.sh` for these commands.
 
-Because the generated lock supports Python 3.10 through 3.14, `exceptiongroup`
-and `typing-extensions` are explicit runtime inputs. This prevents the
-canonical lock compiled on Python 3.14 from omitting dependencies whose package
-metadata selects them only on an older supported interpreter.
+The runtime inputs explicitly pin `exceptiongroup` and `typing-extensions`.
+CI verifies the same hashed runtime lock on every supported interpreter from
+Python 3.11 through 3.14.
 
 ## Validating a dependency update
 
 ```bash
-python3.10 -m venv /tmp/robot-py310
-/tmp/robot-py310/bin/python -m pip install --require-hashes -r requirements.txt
-/tmp/robot-py310/bin/python -m pip check
-
 python3.11 -m venv /tmp/robot-py311
 /tmp/robot-py311/bin/python -m pip install --require-hashes -r requirements.txt
 /tmp/robot-py311/bin/python -m pip check

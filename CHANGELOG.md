@@ -1,6 +1,21 @@
 # Changelog
 
-## Unreleased
+## 2.1.0
+
+### Upgrading from 2.0.0
+
+- Native installations require Python 3.11 through 3.14. Hosts running
+  Robot on Python 3.10 need a supported interpreter before upgrading.
+  The production container includes Python 3.14.
+- The runtime uses Tornado 6.6.2. The Mini App reads Scripture, search
+  results and the global bookmark catalogue from the public GetBible APIs.
+  Review outbound HTTPS access and reverse-proxy settings before upgrading.
+  [Upgrade and rollback guide](docs/UPGRADING.md)
+- Contribution stores migrate from schema v5 to v6 on first open. Back up
+  the moderation database before upgrading and include its adjacent
+  publication journal in subsequent backups.
+
+### Search and contribution publishing
 
 - Search results now load themselves while the reader scrolls. The Mini App
   requests the next page of 50 matches as the foot of the list comes within
@@ -21,10 +36,9 @@
   Keep publication receipts and reusable translations in a separate private
   journal; share the implementation between native and container deployments.
 
-
-All notable GetBible Robot changes are documented here. Dates describe repository changes; production deployment remains a separate reviewed decision.
-
-## Unreleased
+The entries below record the development of this release, including earlier
+publisher designs and interpreter support. The upgrade guide describes the
+configuration shipped in 2.1.0.
 
 ### Bookmarks come from the public Bookmarks API
 
