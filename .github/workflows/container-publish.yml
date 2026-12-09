@@ -122,7 +122,7 @@ jobs:
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -171,3 +171,21 @@ jobs:
           subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           subject-digest: ${{ steps.publish.outputs.digest }}
           push-to-registry: true
+
+      - name: Verify and smoke-test the published release
+        if: github.event_name == 'release'
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          PUBLISHED_DIGEST: ${{ steps.publish.outputs.digest }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          repository="${REGISTRY}/${IMAGE_NAME}"
+          image="${repository}:${RELEASE_TAG#v}"
+          docker pull "$image"
+          docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$image" |
+            grep -Fx -- "${repository}@${PUBLISHED_DIGEST}"
+          gh attestation verify "oci://${repository}@${PUBLISHED_DIGEST}" --repo "$GITHUB_REPOSITORY"
+          docker run --rm --pull=never "$image" --help
+          printf 'Verified `%s` at `%s`.\n' "$image" "$PUBLISHED_DIGEST" >> "$GITHUB_STEP_SUMMARY"
