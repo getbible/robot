@@ -8,7 +8,7 @@ import hmac
 import json
 import re
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 MAX_BOOKMARK_BACKUP_BYTES = 4 * 1024 * 1024
@@ -320,7 +320,7 @@ def _iso_timestamp(value: object) -> datetime:
     if parsed.tzinfo is None:
         raise BookmarkBackupError("The bookmark backup date must include a timezone.")
     try:
-        return parsed.astimezone(timezone.utc)
+        return parsed.astimezone(UTC)
     except (ValueError, OverflowError) as error:
         raise BookmarkBackupError("The bookmark backup date is invalid.") from error
 
