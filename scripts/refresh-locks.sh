@@ -49,7 +49,7 @@ Locks regenerated and verified on Python 3.14.
 
 Next steps:
   1. Review the complete requirements.txt and requirements-dev.txt diff.
-  2. Install requirements.txt with --require-hashes on Python 3.10 through 3.14.
+  2. Install requirements.txt with --require-hashes on Python 3.11 through 3.14.
   3. Run: bash scripts/run-checks.sh
   4. Commit both input files and both generated locks together.
 

@@ -17,7 +17,7 @@ Common causes:
 
 - source is not a Git checkout or has tracked modifications;
 - source lacks `setup.sh`, `.env.template`, the lock, or unit template;
-- Python is outside 3.10–3.14;
+- Python is outside 3.11–3.14;
 - required host packages cannot be installed;
 - instance name is invalid or already exists;
 - derived `gb-<instance>` account already exists unmanaged;

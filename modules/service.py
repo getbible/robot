@@ -607,7 +607,7 @@ class ScriptureService:
                 semaphore.acquire(),
                 timeout=self.settings.queue_timeout,
             )
-        except (TimeoutError, asyncio.TimeoutError) as error:
+        except TimeoutError as error:
             self.metrics.increment(queue_metric)
             audit_event(
                 LOGGER,
@@ -653,7 +653,7 @@ class ScriptureService:
             # The caller's input was refused; the upstream itself is healthy.
             await circuit.success()
             raise
-        except (TimeoutError, asyncio.TimeoutError) as error:
+        except TimeoutError as error:
             self.metrics.increment("lookup_timeouts")
             audit_event(
                 LOGGER,
