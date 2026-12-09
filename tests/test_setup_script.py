@@ -284,7 +284,7 @@ class SetupScriptTestCase(unittest.TestCase):
             with self.subTest(directive=directive):
                 self.assertIn(directive, unit)
 
-    def test_setup_accepts_python_310_through_314_and_prefers_newest(self) -> None:
+    def test_setup_accepts_python_311_through_314_and_prefers_newest(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             binaries = Path(directory)
             for minor in range(9, 16):
@@ -307,7 +307,7 @@ class SetupScriptTestCase(unittest.TestCase):
                 with self.subTest(version=f"3.{minor}"):
                     self.assertEqual(
                         result.returncode,
-                        0 if 10 <= minor <= 14 else 1,
+                        0 if 11 <= minor <= 14 else 1,
                         msg=result.stderr,
                     )
 

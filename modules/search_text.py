@@ -26,7 +26,8 @@ __all__ = [
 ]
 
 
-class ScriptFamily(str, Enum):
+# Preserve the public enum's qualified member names in str() and formatting.
+class ScriptFamily(str, Enum):  # noqa: UP042
     """How a writing system delimits and inflects its searchable units."""
 
     #: Latin, Cyrillic, Greek, Armenian, Georgian, Coptic, Cherokee and peers.

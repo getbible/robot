@@ -1695,7 +1695,7 @@ test("reader navigation uses direct GetBible API calls in a real browser", async
   // The exact total, in whichever interface language the page is running.
   assert.match(await page.locator("#search-summary-meta").innerText(), /^40 verse/);
   assert.equal(
-    await page.locator("#search-results .verse-result:first-child mark").innerText(),
+    await page.locator("#search-results .verse-result:first-child mark").textContent(),
     "text",
   );
   // Forty matches fit in one page, so the foot of the list closes the search

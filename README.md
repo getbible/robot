@@ -213,7 +213,7 @@ mirrors that analysis locally in both the browser and the robot. See
 
 Supported runtime:
 
-- Python 3.10, 3.11, 3.12, 3.13, or 3.14;
+- Python 3.11, 3.12, 3.13, or 3.14;
 - Linux Docker/OCI for portable deployment;
 - Linux with `systemd` for host-native deployment;
 - a Telegram bot token;
@@ -311,7 +311,7 @@ nothing to regenerate after a review.
 
 The permanent release gate requires:
 
-- Python 3.10, 3.11, 3.12, 3.13, and 3.14;
+- Python 3.11, 3.12, 3.13, and 3.14;
 - production container build and smoke test;
 - Ruff, strict mypy, and branch coverage;
 - browser unit and real Chromium tests;

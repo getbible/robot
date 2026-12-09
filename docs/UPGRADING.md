@@ -5,11 +5,18 @@ Upgrade one instance from a clean checkout of the exact reviewed target commit. 
 ## Preconditions
 
 - Target commit has green CI/security and CodeQL gates.
-- Host Python remains in the supported 3.10–3.14 range.
+- Native installations have Python 3.11 through 3.14 and its matching `venv` package.
 - Configuration and release notes were reviewed.
 - A dedicated test instance passed the live Telegram smoke matrix.
 - Current `status` and `runtime` output were recorded.
 - The currently deployed application is healthy and available for rollback.
+
+On a native host running Python 3.10, install a supported interpreter and its
+matching `venv` package alongside Python 3.10 before upgrading. Keep Python
+3.10 installed while you need the previous deployment for rollback. The update
+command below builds a new virtual environment with the supported interpreter.
+The production container includes Python 3.14 and can be upgraded independently
+of the host Python version.
 
 ## Upgrade
 
@@ -152,7 +159,7 @@ manager-owned. Mini App and webhook ports must be unique and must not match.
 
 ## Dependency updates
 
-Maintainers edit `requirements.in` or `requirements-dev.in`, regenerate both locks with `scripts/refresh-locks.sh`, review the complete generated diff, and run the full Python 3.10–3.14 matrix. Production installs only the exact reviewed `requirements.txt` with hashes.
+Maintainers edit `requirements.in` or `requirements-dev.in`, regenerate both locks with `scripts/refresh-locks.sh`, review the complete generated diff, and run the full Python 3.11–3.14 matrix. Production installs only the exact reviewed `requirements.txt` with hashes.
 
 The direct runtime inputs are `python-telegram-bot`, `requests`, `tornado`, and
 `python-dotenv` plus two compatibility pins; there is no Scripture engine among

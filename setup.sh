@@ -466,14 +466,14 @@ install_host_prerequisites() {
         dnf install --assumeyes \
             ca-certificates curl git iproute logrotate python3 shadow-utils tar util-linux
     else
-        die "Automatic package installation supports apt-get and dnf. Install git, curl, tar, systemd, logrotate, Python 3.10-3.14, and the matching venv package."
+        die "Automatic package installation supports apt-get and dnf. Install git, curl, tar, systemd, logrotate, Python 3.11-3.14, and the matching venv package."
     fi
 }
 
 python_supported() {
     "$1" - <<'PY' >/dev/null 2>&1
 import sys
-raise SystemExit(0 if (3, 10) <= sys.version_info[:2] <= (3, 14) else 1)
+raise SystemExit(0 if (3, 11) <= sys.version_info[:2] <= (3, 14) else 1)
 PY
 }
 
@@ -483,14 +483,14 @@ select_python() {
     if [[ -n "${PYTHON_BIN:-}" ]]; then
         candidates+=("$PYTHON_BIN")
     fi
-    candidates+=(python3.14 python3.13 python3.12 python3.11 python3.10 python3)
+    candidates+=(python3.14 python3.13 python3.12 python3.11 python3)
     for candidate in "${candidates[@]}"; do
         if command -v "$candidate" >/dev/null 2>&1 && python_supported "$candidate"; then
             command -v "$candidate"
             return
         fi
     done
-    die "A supported Python 3.10 through 3.14 interpreter is required."
+    die "A supported Python 3.11 through 3.14 interpreter is required."
 }
 
 git_source_read() {

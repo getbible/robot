@@ -34,7 +34,7 @@ import unicodedata
 from collections.abc import Callable, Mapping, Sequence
 from contextlib import suppress
 from dataclasses import asdict, dataclass, is_dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from http.client import HTTPException
 from pathlib import Path
 from typing import Any, NoReturn, Protocol, TextIO, cast
@@ -811,7 +811,7 @@ class GitPublisher:
         self._command(self.builder_python, "src/builder.py", *arguments)
 
     def _unique_branch(self, checksum: str) -> str:
-        timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+        timestamp = datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
         stem = f"contributions/{timestamp}-{checksum[:10]}"
         for suffix in range(1, MAX_BRANCH_COLLISION_ATTEMPTS + 1):
             branch = stem if suffix == 1 else f"{stem}-{suffix}"
@@ -990,7 +990,7 @@ class GitPublisher:
 
     @staticmethod
     def _pull_request_title(bundle: ContributionBundle) -> str:
-        stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        stamp = datetime.now(UTC).strftime("%Y-%m-%d")
         return f"Reviewed bookmark contributions {stamp} ({bundle.checksum[:10]})"
 
     def _pull_request_body(self, bundle: ContributionBundle) -> str:
@@ -3291,7 +3291,7 @@ def _format_timestamp(value: object) -> str:
     if timestamp > 10_000_000_000_000:
         timestamp //= 1_000_000_000
     try:
-        return datetime.fromtimestamp(timestamp, timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        return datetime.fromtimestamp(timestamp, UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
     except (OverflowError, OSError, ValueError):
         return sanitize_terminal(value)
 
