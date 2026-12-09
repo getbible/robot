@@ -45,8 +45,8 @@ gh attestation verify \
 The release workflow accepts a stable release only when its `vX.Y.Z` tag
 matches the version in `pyproject.toml` and the exact commit already has green
 `robot/security-gate` and `robot/codeql-gate` statuses. A published `v2.1.0`
-release produces `2.1.0`, `2.1`, `2`, and `latest`. Successful CI on `master`
-publishes only `edge` and the immutable commit tag.
+release produces `2.1.0`, `2.1`, `2`, and `latest`. An ordinary successful
+CI run on `master` publishes `edge` and the immutable commit tag.
 
 ### Maintainer release procedure
 
@@ -59,6 +59,14 @@ After merging the intended release commit:
 4. wait for **Publish container image** to complete;
 5. record the published manifest digest and verify the attestation;
 6. pull and smoke-test the exact version before moving production.
+
+To publish through a reviewed pull request, add the release body in a new
+`releases/vX.Y.Z.md` file matching `pyproject.toml`. When that addition lands
+on `master`, **Publish container image** waits for both gates on the merge
+commit, publishes the versioned image, verifies its attestation, runs the
+image, and creates the GitHub release at that same commit. Keep that commit
+at the tip of `master` until publication finishes. Retry a failed job from
+its Actions run. Editing an existing notes file does not request publication.
 
 Creating a tag without publishing a GitHub release does not publish stable
 container tags. This prevents an accidental tag push from changing `latest`.
